@@ -1,0 +1,3 @@
+# IMS
+# The SIP User-Agent the carrier P-CSCF admits; a prop file because the value has spaces.
+persist.lineage.ims.user_agent=SM-A515F-WI1 Samsung IMS 6.0
