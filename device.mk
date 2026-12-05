@@ -196,3 +196,25 @@ PRODUCT_SYSTEM_PROPERTIES += \
     persist.libc.debug.gwp_asan.sample_rate.surfaceflinger=250 \
     persist.libc.debug.gwp_asan.max_allocs.surfaceflinger=1024
 endif
+
+# Internal beta: the build host reaches a freshly wiped phone over adb with
+# no tap on the phone. Set to false before a51 builds are published. Never
+# applies to user builds. Authorisation stays on (ro.adb.secure=1); only the
+# host key below is trusted.
+#  - The key goes to /product for the system. Recovery never mounts /product,
+#    so its ramdisk carries its own copy behind the /adb_keys symlink.
+#  - persist.sys.usb.config=adb turns USB debugging on. A choice saved in
+#    /data overrides it until the next wipe.
+#  - service.adb.root=1 starts adbd as root. "Rooted debugging" is stored in
+#    /data and is off after a wipe, so `adb root` alone would be refused.
+A51_INTERNAL_ADB ?= true
+ifeq ($(A51_INTERNAL_ADB),true)
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_ADB_KEYS := $(DEVICE_PATH)/configs/adb/adb_keys
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/adb/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/product/etc/security/adb_keys
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.sys.usb.config=adb \
+    service.adb.root=1
+endif
+endif
