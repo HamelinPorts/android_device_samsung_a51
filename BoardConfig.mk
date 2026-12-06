@@ -127,25 +127,19 @@ BOARD_KERNEL_IMAGE_NAME := Image.zinflate
 # with the first-stage init ramdisk (not recovery's), and a
 # separate recovery.img.  If first-stage init hangs before adbd
 # comes up, the CPU7 watchdog (60 s) + bouncer chain still routes
-# /boot → /recovery and 4.14 captures /proc/last_cachedump_kmsg
-# for inspection.
+# /boot → /recovery.  The 6.12 recovery does not capture
+# /proc/last_cachedump_kmsg; read a panic from pstore instead
+# (/sys/fs/pstore: console/pmsg ramoops), or flash the old 4.14
+# recovery, which still does.
 BOARD_USES_RECOVERY_AS_BOOT := false
-# We don't pack a recovery DTBO.  The main dtbo (a51.cfg) is built
-# from the forward-ported overlays in universal9611-next as of
-# 2026-05-19, but recovery still runs the 4.14 kernel which has its
-# own dtbo handling — we don't need a recovery-specific dtbo entry.
-#
-# The parent BoardConfigCommon.mk for universal9611-common sets
-# BOARD_INCLUDE_RECOVERY_DTBO := true unconditionally, and
-# build/make/core/Makefile gates the --recovery_dtbo mkbootimg flag
-# on `ifdef BOARD_INCLUDE_RECOVERY_DTBO` — which is truthy as long
-# as the variable is defined to anything (including "false"!).
-# Clearing to empty makes `ifdef` evaluate false (GNU Make: ifdef
-# is true only for non-empty values).  `undefine` directive is not
-# supported by kati so plain assignment to empty is the portable
-# form.  Confirmed correct: kati passes the empty value back through
-# product configuration; the --recovery_dtbo flag is then skipped.
-BOARD_INCLUDE_RECOVERY_DTBO :=
+# Recovery packs the kernel-built dtbo as its recovery_dtbo
+# (BOARD_INCLUDE_RECOVERY_DTBO := true, inherited from
+# BoardConfigCommon.mk).  S-Boot overlays a recovery boot from the
+# recovery image's own recovery_dtbo, not from the dtbo partition.
+# Without it, recovery runs on the bare base DTB: no board nodes and
+# no USB PHY hs_tune_param, so dwc3 probe NULL-derefs in
+# exynos_usbdrd_utmi_tune() and recovery panic-loops (#380,
+# 2026-12-06).  Do not clear this variable.
 
 # 2026-05-20: kernel cmdline lives in the dts chosen.bootargs +
 # CONFIG_CMDLINE_FROM_BOOTLOADER=y (see exynos9611-a51.config).  The
