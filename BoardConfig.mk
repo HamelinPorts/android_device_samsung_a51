@@ -59,6 +59,7 @@ $(call soong_config_set,surfaceflinger,udfps_lib,//$(DEVICE_PATH):libudfps_exten
 ## SELinux
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+include packages/apps/Updater/config/BoardConfigUpdater.mk
 
 ## Prop
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop

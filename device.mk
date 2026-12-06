@@ -117,6 +117,9 @@ $(call inherit-product, packages/apps/HamelinPortsImsService/hamelinports-ims.mk
 $(call inherit-product, packages/apps/HamelinPortsImsService/radio-ims-shim/hamelinports-ims-shim.mk)
 $(call inherit-product, device/samsung/a51/SamsungImsModemBridge/samsung-ims-bridge.mk)
 
+# Updater: optional per-model update server credential (UPDATER_AUTH_FILE, build host only)
+$(call inherit-product, packages/apps/Updater/config/updater_auth.mk)
+
 # Quick-settings tile that surfaces VoLTE / Wi-Fi Calling / VoNR /
 # CS-only state. AOSP/Lineage SystemUI ships no IMS status-bar icon
 # on this branch; the tile gives users a glanceable indicator.
