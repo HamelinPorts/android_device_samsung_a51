@@ -44,6 +44,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/init/ueventd.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc
 
+# Recovery keeps panics in recovery (an OTA install resumes from the BCB). Its
+# init parses /system/etc/init in the recovery ramdisk, so no import is needed.
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/init/init.recovery.a51.rc:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/init/init.recovery.a51.rc
+
 # Fingerprint
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.a51 \

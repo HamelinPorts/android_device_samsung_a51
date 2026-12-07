@@ -1,0 +1,8 @@
+# Recovery boots the same kernel as Android. A panic in recovery (e.g. during
+# an OTA install) must land back in recovery, which resumes the install from
+# the BCB, not in a half-written system. Family kernels default the panic
+# target to a normal boot, so switch it for the recovery session.
+# A hang in recovery still boots Android: the bouncer runs before the kernel
+# and cannot tell a recovery boot from a normal one.
+on early-init
+    write /sys/module/a51_recovery/parameters/panic_target recovery

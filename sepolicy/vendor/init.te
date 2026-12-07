@@ -1,0 +1,2 @@
+# init.recovery.a51.rc: keep panics in recovery during a recovery boot.
+allow init sysfs_a51_panic_target:file w_file_perms;
