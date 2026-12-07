@@ -75,6 +75,10 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 ifeq ($(USE_KERNEL_NEXT),true)
 TARGET_KERNEL_SOURCE := kernel/samsung/universal9611-next
 TARGET_KERNEL_CONFIG := gki_defconfig exynos9611-a51.config
+# Debug builds only: crash and hang resets boot recovery (see device.mk).
+ifeq ($(A51_CRASH_TO_RECOVERY),true)
+TARGET_KERNEL_CONFIG += exynos9611-a51-crash-to-recovery.config
+endif
 # Phase 3 Tier 1: include the minimal exynos9611-a51 DTB in boot.img
 # (mainline pattern, single .dtb concatenated into the boot.img DTB
 # section).

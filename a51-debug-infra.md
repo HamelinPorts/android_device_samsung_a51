@@ -9,7 +9,8 @@ Brief overview of the kernel debug components (see that doc for detail):
 
 | Area | Entry point | Kconfig |
 |------|-------------|---------|
-| Recovery bouncer (`/boot`→`/recovery` on a silent reset) | `a51_inform4_bouncer.S` (zinflate) | `CONFIG_A51_INFORM_BOUNCER` |
+| INFORM4 bouncer (catches a silent reset: `/recovery` on debug builds, else a record in INFORM4) | `a51_inform4_bouncer.S` (zinflate) | `CONFIG_A51_INFORM_BOUNCER`, `CONFIG_A51_CRASH_TO_RECOVERY` |
+| Crash target (`/recovery` vs Android; debug builds: `A51_CRASH_TO_RECOVERY=true`) | `a51_recovery.c`, `a51_early_fault.c` | `CONFIG_A51_CRASH_TO_RECOVERY` |
 | Reboot-reason handler (single INFORM3 writer) | `a51_reboot.c` | — |
 | DRAM log sink → `/proc/last_cachedump_kmsg` | `earlycon-ram.c` | `CONFIG_SERIAL_EARLYCON_RAM` |
 | Cache-partition log sink (cold-power-off survivor) | `a51_cache_log.c` | `CONFIG_A51_CACHE_TAIL_LOG` |

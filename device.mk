@@ -127,10 +127,16 @@ PRODUCT_PACKAGES += \
 # SamsungImsModemBridge talks to.
 PRODUCT_PACKAGES += imsd
 
-# Early-init helper that routes the next reboot to recovery whenever the
-# previous boot ended in a kernel panic. Bring-up infrastructure for the
-# kernel rebase plan; harmless on stable builds (exits 0 when no panic).
+# Crash routing. Family builds restart into Android after a kernel panic or
+# hang; the panic is read from pstore on that boot. A debug build with
+#   A51_CRASH_TO_RECOVERY=true mka ...
+# sends crashes to recovery instead: BoardConfig.mk adds the kernel fragment,
+# and panic_to_recovery (an init-triggered helper that reboots to recovery
+# when sys.boot.reason starts with kernel_panic) catches the panics that
+# still reach Android.
+ifeq ($(A51_CRASH_TO_RECOVERY),true)
 PRODUCT_PACKAGES += panic_to_recovery
+endif
 
 # Force VoLTE/VT/WFC platform availability flags on. The A14 AIDL RIL on this
 # device under-reports LteVopsSupportInfo.mVopsSupport=NOT_SUPPORTED on cells
