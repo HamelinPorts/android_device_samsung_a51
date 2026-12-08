@@ -37,6 +37,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Init.rc
 PRODUCT_PACKAGES += \
     fingerprint_common.rc \
+    init.a51.boot_confirm.rc \
     init.wlbt_auto_recovery.rc
 
 # Device-node permissions that must not leak to the other universal9611

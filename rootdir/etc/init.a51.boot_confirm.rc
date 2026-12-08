@@ -1,0 +1,6 @@
+# Confirm a completed boot to the a51 kernel. On family kernels the INFORM4
+# bouncer counts unintended resets (panic, hang, early crash) and boots
+# recovery at the third in a row; this write resets the count. The kernel
+# applies it 120 s later, so a crash loop shortly after boot still counts.
+on property:sys.boot_completed=1
+    write /sys/module/a51_reboot/parameters/boot_confirmed 1
