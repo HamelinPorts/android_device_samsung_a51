@@ -1,4 +1,2 @@
 # init.recovery.a51.rc: keep panics in recovery during a recovery boot.
 allow init sysfs_a51_panic_target:file w_file_perms;
-# init.a51.boot_confirm.rc: confirm a completed boot.
-allow init sysfs_a51_boot_confirmed:file w_file_perms;

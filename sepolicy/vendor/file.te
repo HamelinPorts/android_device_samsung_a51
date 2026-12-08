@@ -1,4 +1,4 @@
 # Kernel crash boot target (recovery|normal), set by recovery's init.
 type sysfs_a51_panic_target, sysfs_type, fs_type;
-# Boot confirmation (resets the kernel's crash count), set by init.
+# Boot confirmation (resets the kernel's crash count), set by vendor_init.
 type sysfs_a51_boot_confirmed, sysfs_type, fs_type;
