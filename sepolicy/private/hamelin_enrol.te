@@ -1,0 +1,10 @@
+# Updater enrolment staging switch (persist.hamelin.ota.enrol_staging): device tests point
+# the enrolment at the server's forced staging answers. The Updater reads it and ignores it
+# on user builds; only the shell on userdebug/eng builds can set it.
+system_internal_prop(hamelin_enrol_staging_prop)
+
+get_prop(updater_app, hamelin_enrol_staging_prop)
+
+userdebug_or_eng(`
+  set_prop(shell, hamelin_enrol_staging_prop)
+')
