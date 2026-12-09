@@ -1,2 +1,2 @@
 # Updater enrolment staging switch; "off" clears it (a persist prop cannot be deleted).
-persist.hamelin.ota.enrol_staging u:object_r:hamelin_enrol_staging_prop:s0 exact enum off 201 202 403 409-active 409-pending 410 422 429 503 approved rejected expired
+persist.hamelin.ota.enrol_staging u:object_r:hamelin_enrol_staging_prop:s0 exact enum off 201 201-nocert 202 403 409-active 409-active-nocert 409-pending 410 422 429 503 approved approved-nocert rejected expired
